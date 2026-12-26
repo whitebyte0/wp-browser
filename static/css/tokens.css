@@ -1,0 +1,179 @@
+/* Design tokens.
+ *
+ * Every colour, space, radius and type value in the app resolves to something
+ * here. Light is defined on bare :root; dark redefines ONLY the values that
+ * change. No colour may be defined solely inside a media query -- the system
+ * preference and the explicit toggle both have to land on a complete palette.
+ */
+
+:root {
+  /* --- surfaces --- */
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #fafbfc;
+  --surface-hover: #f0f6ff;
+  --border: #e3e6ea;
+  --border-strong: #cdd2d9;
+
+  /* --- text --- */
+  --text: #1c2024;
+  --text-dim: #5c6570;
+  --text-faint: #98a1ac;
+  --text-on-solid: #ffffff;
+
+  /* --- accent --- */
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #e8f0fe;
+  --accent-ring: rgba(37, 99, 235, 0.18);
+
+  /* --- semantic: shared by VDP state and finding severity --- */
+  --ok: #1a7f4b;
+  --ok-soft: #e3f5eb;
+  --warn: #a76a00;
+  --warn-soft: #fdf2dd;
+  --danger: #c02a2a;
+  --danger-soft: #fdeaea;
+  --neutral: #6b7280;
+  --neutral-soft: #eef0f2;
+
+  /* --- finding categories --- */
+  --cat-rce: #b02020;
+  --cat-sqli: #c2410c;
+  --cat-lfi: #a16207;
+  --cat-deserial: #9333ea;
+  --cat-file-write: #0f766e;
+  --cat-ssrf: #0369a1;
+  --cat-xss: #1d4ed8;
+  --cat-redirect: #4b5563;
+  --cat-nonce: #6b7280;
+  --cat-auth: #7c2d12;
+
+  /* --- scale --- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  --radius-sm: 4px;
+  --radius: 7px;
+  --radius-lg: 12px;
+
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.16);
+
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  --font-mono: "Cascadia Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
+
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 13px;
+  --fs-md: 14px;
+  --fs-lg: 18px;
+  --fs-xl: 28px;
+
+  --row-hover: var(--surface-hover);
+  --row-tested: #dbeafe;
+  --row-tested-hover: #cbe0fd;
+}
+
+/* Dark: system preference, unless an explicit light choice overrides it. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1216;
+    --surface: #171b21;
+    --surface-raised: #1d222a;
+    --surface-sunken: #12161b;
+    --surface-hover: #1f2733;
+    --border: #262d36;
+    --border-strong: #39424e;
+
+    --text: #e7ebf0;
+    --text-dim: #9aa5b1;
+    --text-faint: #6b7683;
+    --text-on-solid: #ffffff;
+
+    --accent: #5b9bff;
+    --accent-hover: #7cb0ff;
+    --accent-soft: #172a45;
+    --accent-ring: rgba(91, 155, 255, 0.28);
+
+    --ok: #4ade80;
+    --ok-soft: #12301f;
+    --warn: #fbbf24;
+    --warn-soft: #33270a;
+    --danger: #f87171;
+    --danger-soft: #3a1717;
+    --neutral: #8b95a1;
+    --neutral-soft: #222831;
+
+    --cat-rce: #ff7b72;
+    --cat-sqli: #ffa657;
+    --cat-lfi: #e3b341;
+    --cat-deserial: #d2a8ff;
+    --cat-file-write: #56d4c4;
+    --cat-ssrf: #79c0ff;
+    --cat-xss: #8ab4ff;
+    --cat-redirect: #9aa5b1;
+    --cat-nonce: #8b95a1;
+    --cat-auth: #ffab70;
+
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+
+    --row-hover: var(--surface-hover);
+    --row-tested: #16304f;
+    --row-tested-hover: #1c3c63;
+  }
+}
+
+/* Explicit dark choice wins regardless of system preference. */
+:root[data-theme="dark"] {
+  --bg: #0f1216;
+  --surface: #171b21;
+  --surface-raised: #1d222a;
+  --surface-sunken: #12161b;
+  --surface-hover: #1f2733;
+  --border: #262d36;
+  --border-strong: #39424e;
+
+  --text: #e7ebf0;
+  --text-dim: #9aa5b1;
+  --text-faint: #6b7683;
+  --text-on-solid: #ffffff;
+
+  --accent: #5b9bff;
+  --accent-hover: #7cb0ff;
+  --accent-soft: #172a45;
+  --accent-ring: rgba(91, 155, 255, 0.28);
+
+  --ok: #4ade80;
+  --ok-soft: #12301f;
+  --warn: #fbbf24;
+  --warn-soft: #33270a;
+  --danger: #f87171;
+  --danger-soft: #3a1717;
+  --neutral: #8b95a1;
+  --neutral-soft: #222831;
+
+  --cat-rce: #ff7b72;
+  --cat-sqli: #ffa657;
+  --cat-lfi: #e3b341;
+  --cat-deserial: #d2a8ff;
+  --cat-file-write: #56d4c4;
+  --cat-ssrf: #79c0ff;
+  --cat-xss: #8ab4ff;
+  --cat-redirect: #9aa5b1;
+  --cat-nonce: #8b95a1;
+  --cat-auth: #ffab70;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+
+  --row-hover: var(--surface-hover);
+  --row-tested: #16304f;
+  --row-tested-hover: #1c3c63;
+}

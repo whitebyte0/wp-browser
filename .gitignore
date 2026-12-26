@@ -1,0 +1,29 @@
+# runtime / local state
+__pycache__/
+*.pyc
+*.log
+*.db-journal
+
+# research data stores — local only, never push
+research.db
+
+# research work product (scraped inventory, findings state, outreach, PoC
+# scratch, lab payloads/harnesses) — regenerable or local-only; never push
+plugins_data.json
+poc_status.json
+lab_instances/
+targets/
+pocs/
+rce-payload.php
+poc2-rce-payload.php
+gosmtp-logger-mock.php
+gosmtp-trace.php
+
+# REA mail-header-injection lab scratch (Nov 11) — superseded by the
+# canonical report in wp-labs pocs/royal-elementor-addons/; kept locally only
+/wpr-render.php
+/wpr-replay*.php
+
+# editor & agent session artifacts
+.vscode/
+.zcode/

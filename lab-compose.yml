@@ -1,0 +1,65 @@
+# wp-browser dynamic WordPress lab - parameterized by env vars from lab.py:
+#   PLUGIN_SLUG, PLUGIN_DIR, PORT, RO_FLAG, WP_VER
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_INITDB_SKIP_TZINFO: 1
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  wp:
+    image: wordpress:${WP_VER:-latest}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${PORT}:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp
+      WORDPRESS_DB_NAME: wp
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_DEBUG', true);
+        define('WP_DEBUG_LOG', true);
+        define('WP_DEBUG_DISPLAY', false);
+        define('WP_ENVIRONMENT_TYPE', 'local');
+        /* Each instance gets a random host port. Pinning the URL here beats
+           whatever siteurl/home ended up in the database, so WordPress serves
+           the site instead of canonical-redirecting to a dead port. */
+        define('WP_HOME', 'http://localhost:${PORT}');
+        define('WP_SITEURL', 'http://localhost:${PORT}');
+    volumes:
+      - wp_core:/var/www/html
+      - "${PLUGIN_DIR}:/var/www/html/wp-content/plugins/${PLUGIN_SLUG}${RO_FLAG}"
+
+  cli:
+    image: wordpress:cli-php8.2
+    profiles: ["tools"]
+    depends_on:
+      wp:
+        condition: service_started
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp
+      WORDPRESS_DB_NAME: wp
+    volumes:
+      - wp_core:/var/www/html
+      - "${PLUGIN_DIR}:/var/www/html/wp-content/plugins/${PLUGIN_SLUG}:ro"
+      - ./lab_bootstrap.sh:/bootstrap.sh:ro
+
+volumes:
+  db_data:
+  wp_core:

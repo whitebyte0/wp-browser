@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WordPress Plugin Research</title>
+
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/app.css">
+
+  <script>
+    // Applied before first paint so a dark-mode reload never flashes light.
+    try {
+      var t = localStorage.getItem('wpb-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+
+  <script type="importmap">
+    { "imports": { "vue": "/static/vendor/vue.esm-browser.prod.js" } }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>
